@@ -1,0 +1,44 @@
+@page "/companies"
+@using SecResearch.Application.Dtos.Company
+@inject HttpClient Http
+
+<h3>Company Research</h3>
+
+<div class="input-group mb-3">
+    <input type="text" class="form-control" @bind="tickerQuery" placeholder="Enter Ticker (e.g. AAPL)" />
+    <button class="btn btn-primary" @onclick="SearchCompany">Search</button>
+</div>
+
+@if (searchResult != null)
+{
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title">@searchResult.Name (@searchResult.Ticker)</h5>
+            <p class="card-text">ID: @searchResult.Id</p>
+            <a href="/filings/@searchResult.Id" class="btn btn-outline-secondary">View Filings</a>
+        </div>
+    </div>
+}
+else if (hasSearched)
+{
+    <div class="alert alert-warning">Company not found.</div>
+}
+
+@code {
+    private string tickerQuery = "";
+    private CompanyDto? searchResult;
+    private bool hasSearched = false;
+
+    private async Task SearchCompany()
+    {
+        if (string.IsNullOrWhiteSpace(tickerQuery)) return;
+
+        hasSearched = true;
+        searchResult = null;
+
+        // Note: In a real app, we'd have a dedicated search endpoint.
+        // For now, we'll iterate through all companies to find the match.
+        var companies = await Http.GetFromJsonAsync<IEnumerable<CompanyDto>>($"api/companies");
+        searchResult = companies?.FirstOrDefault(c => c.Ticker.Equals(tickerQuery, StringComparison.OrdinalIgnoreCase));
+    }
+}

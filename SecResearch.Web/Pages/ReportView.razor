@@ -1,0 +1,37 @@
+@page "/reports/{FilingId:guid}"
+@using SecResearch.Application.Dtos.Report
+@inject HttpClient Http
+
+<h3>Report Details</h3>
+
+@if (report == null)
+{
+    <p><em>Loading report content...</em></p>
+}
+else
+{
+    <div class="card mb-3">
+        <div class="card-body">
+            <h5>Filing ID: @report.FilingId</h5>
+            <p><strong>Extracted Text Preview:</strong></p>
+            <pre style="white-space: pre-wrap; background: #f8f9fa; padding: 1rem; border-radius: 4px;">@report.ExtractedText.Substring(0, Math.Min(report.ExtractedText.Length, 1000))...</pre>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">Full Extracted Text</div>
+        <div class="card-body">
+            <pre style="white-space: pre-wrap; background: #f8f9fa; padding: 1rem; border-radius: 4px;">@report.ExtractedText</pre>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter] public Guid FilingId { get; set; }
+    private ReportDto? report;
+
+    protected override async Task OnInitializedAsync()
+    {
+        report = await Http.GetFromJsonAsync<ReportDto>($"api/reports/{FilingId}");
+    }
+}

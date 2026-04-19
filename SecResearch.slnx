@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="SecResearch.Api/SecResearch.Api.csproj" />
+  <Project Path="SecResearch.Application/SecResearch.Application.csproj" />
+  <Project Path="SecResearch.Domain/SecResearch.Domain.csproj" />
+  <Project Path="SecResearch.Infrastructure/SecResearch.Infrastructure.csproj" />
+  <Project Path="SecResearch.Web/SecResearch.Web.csproj" />
+</Solution>
