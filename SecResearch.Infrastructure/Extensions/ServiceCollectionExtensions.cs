@@ -2,7 +2,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Configuration;
 using Microsoft.SemanticKernel;
-using Microsoft.SemanticKernel.Embeddings;
+using Microsoft.Extensions.AI;
 using SecResearch.Application.Interfaces;
 using SecResearch.Infrastructure.Clients;
 using SecResearch.Infrastructure.Workers;
@@ -55,7 +55,10 @@ public static class ServiceCollectionExtensions
 
     public static IServiceCollection AddEmbeddingServices(this IServiceCollection services, IConfiguration configuration)
     {
-        services.AddSingleton<IEmbeddingService, MockEmbeddingService>();
+        // In a real app, you would configure the OpenAI client here using the configuration.
+        // For now, we'll register a mock generator to satisfy the dependency.
+        services.AddSingleton<IEmbeddingGenerator<string, Embedding<float>>, MockEmbeddingGenerator>();
+        services.AddSingleton<IEmbeddingService, OpenAIEmbeddingService>();
         return services;
     }
 

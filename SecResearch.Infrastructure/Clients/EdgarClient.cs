@@ -5,8 +5,15 @@ using System.Text;
 
 namespace SecResearch.Infrastructure.Clients;
 
-public class EdgarClient(HttpClient httpClient) : IEdgarClient
+public class EdgarClient : IEdgarClient
 {
+    private readonly HttpClient _httpClient;
+
+    public EdgarClient(HttpClient httpClient)
+    {
+        _httpClient = httpClient;
+    }
+
     public async Task<byte[]> FetchFilingContentAsync(string accessionNumber, CancellationToken ct = default)
     {
         // For now, this is a placeholder implementation.

@@ -1,0 +1,17 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  SecResearch.Domain -> C:\Repos\Learnings\SecResearchAgenticMonolith\SecResearch.Domain\bin\Debug\net10.0\SecResearch.Domain.dll
+  SecResearch.Application -> C:\Repos\Learnings\SecResearchAgenticMonolith\SecResearch.Application\bin\Debug\net10.0\SecResearch.Application.dll
+C:\Repos\Learnings\SecResearchAgenticMonolith\SecResearch.Infrastructure\Services\MockEmbeddingGenerator.cs(28,59): error CS0539: 'MockEmbeddingGenerator.GetService(Type, object?)' in explicit interface declaration is not found among members of the interface that can be implemented [C:\Repos\Learnings\SecResearchAgenticMonolith\SecResearch.Infrastructure\SecResearch.Infrastructure.csproj]
+C:\Repos\Learnings\SecResearchAgenticMonolith\SecResearch.Infrastructure\Services\MockEmbeddingGenerator.cs(6,39): error CS0535: 'MockEmbeddingGenerator' does not implement interface member 'IEmbeddingGenerator.GetService(Type, object?)' [C:\Repos\Learnings\SecResearchAgenticMonolith\SecResearch.Infrastructure\SecResearch.Infrastructure.csproj]
+  SecResearch.Web -> C:\Repos\Learnings\SecResearchAgenticMonolith\SecResearch.Web\bin\Debug\net10.0\SecResearch.Web.dll
+  SecResearch.Web (Blazor output) -> C:\Repos\Learnings\SecResearchAgenticMonolith\SecResearch.Web\bin\Debug\net10.0\wwwroot
+
+Build FAILED.
+
+C:\Repos\Learnings\SecResearchAgenticMonolith\SecResearch.Infrastructure\Services\MockEmbeddingGenerator.cs(28,59): error CS0539: 'MockEmbeddingGenerator.GetService(Type, object?)' in explicit interface declaration is not found among members of the interface that can be implemented [C:\Repos\Learnings\SecResearchAgenticMonolith\SecResearch.Infrastructure\SecResearch.Infrastructure.csproj]
+C:\Repos\Learnings\SecResearchAgenticMonolith\SecResearch.Infrastructure\Services\MockEmbeddingGenerator.cs(6,39): error CS0535: 'MockEmbeddingGenerator' does not implement interface member 'IEmbeddingGenerator.GetService(Type, object?)' [C:\Repos\Learnings\SecResearchAgenticMonolith\SecResearch.Infrastructure\SecResearch.Infrastructure.csproj]
+    0 Warning(s)
+    2 Error(s)
+
+Time Elapsed 00:00:05.95

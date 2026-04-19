@@ -2,6 +2,53 @@
 
 An advanced, agentic AI application for researching SEC Edgar financial reports. Built with .NET 10 and designed as a modern monolith to master Clean Architecture, Agentic AI workflows, and high-performance data processing.
 
+## 🚀 Getting Started
+
+### Prerequisites
+
+- **.NET 10 SDK**
+- **PostgreSQL** with the **pgvector** extension installed.
+  - **Recommended (Docker):** Use the `pgvector/pgvector` image (e.g., `pgvector/pgvector:pg16`) to have the extension pre-installed.
+  - **Note:** Once the database is running, you must enable the extension by running `CREATE EXTENSION IF NOT EXISTS vector;` inside the database.
+
+### Setup
+
+1. **Configure Database**: Update `SecResearch.Api/appsettings.json` with your PostgreSQL connection string.
+   ```json
+   "ConnectionStrings": {
+     "DefaultConnection": "Host=localhost;Database=sec_research;Username=postgres;Password=your_password"
+   }
+   ```
+
+2. **Restore and Build**:
+   ```bash
+   dotnet restore
+   dotnet build
+   ```
+
+3. **Apply Migrations**:
+   ```bash
+   dotnet ef database update --project SecResearch.Infrastructure --startup-project SecResearch.Api
+   ```
+
+### Running the Application
+
+To run the full stack, you need to run both the API and the Blazor Web project in separate terminals.
+
+1. **Start the API**:
+   ```bash
+   cd SecResearch.Api
+   dotnet run
+   ```
+
+2. **Start the Web UI**: (In a new terminal)
+   ```bash
+   cd SecResearch.Web
+   dotnet run
+   ```
+
+The Web UI will be available at the URL provided by the `dotnet run` command (typically `https://localhost:7xxx`).
+
 ## 🏗️ Architecture
 
 This project follows **Clean Architecture** principles to ensure the core agentic logic is decoupled from technical implementation details.
@@ -47,7 +94,7 @@ The RAG process follows three steps:
 
 This prevents the AI from making things up and allows it to "read" thousands of pages of financial data in seconds.
 
-
+## 🗺️ Roadmap
 
 - [x] **Phase 1: The Foundation** (CRUD, Infrastructure, EF Core)
 - [x] **Phase 2: The Pipeline** (Background processing, PDF extraction)
